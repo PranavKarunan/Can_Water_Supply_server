@@ -1,23 +1,35 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, Put, Delete } from '@nestjs/common';
+import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { AreasService } from './areas.service';
-import { Area } from './areas.entity';
+import { CreateAreaDto } from './dto/create-areas.dto';
+import { UpdateAreaDto } from './dto/update-areas.dto';
 
+@ApiTags('areas')
 @Controller('areas')
 export class AreasController {
     constructor(private readonly areasService: AreasService) { }
 
     @Post()
-    create(@Body() areaData: Partial<Area>) {
-        return this.areasService.create(areaData);
-    }
-
-    @Get()
-    findAll() {
-        return this.areasService.findAll();
+    @ApiOperation({ summary: 'Create a new area' })
+    create(@Body() dto: CreateAreaDto) {
+        return this.areasService.create(dto);
     }
 
     @Get(':id')
-    findOne(@Param('id') id: number) {
-        return this.areasService.findOne(id);
+    @ApiOperation({ summary: 'Get area details by ID' })
+    findOne(@Param('id') id: string) {
+        return this.areasService.findOne(+id);
+    }
+
+    @Put(':id')
+    @ApiOperation({ summary: 'Update area details' })
+    update(@Param('id') id: string, @Body() dto: UpdateAreaDto) {
+        return this.areasService.update(+id, dto);
+    }
+
+    @Delete(':id')
+    @ApiOperation({ summary: 'Delete an area' })
+    remove(@Param('id') id: string) {
+        return this.areasService.remove(+id);
     }
 }

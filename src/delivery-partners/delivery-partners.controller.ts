@@ -1,23 +1,35 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, Put, Delete } from '@nestjs/common';
+import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { DeliveryPartnersService } from './delivery-partners.service';
-import { DeliveryPartner } from './delivery-partners.entity';
+import { CreateDeliveryPartnerDto } from './dto/create-delivery-partners.dto';
+import { UpdateDeliveryPartnerDto } from './dto/update-delivery-partners.dto';
 
+@ApiTags('delivery-partners')
 @Controller('delivery-partners')
 export class DeliveryPartnersController {
-    constructor(private readonly partnersService: DeliveryPartnersService) { }
+    constructor(private readonly dpService: DeliveryPartnersService) { }
 
     @Post()
-    create(@Body() partnerData: Partial<DeliveryPartner>) {
-        return this.partnersService.create(partnerData);
-    }
-
-    @Get()
-    findAll() {
-        return this.partnersService.findAll();
+    @ApiOperation({ summary: 'Register a new delivery partner' })
+    create(@Body() dto: CreateDeliveryPartnerDto) {
+        return this.dpService.create(dto);
     }
 
     @Get(':id')
-    findOne(@Param('id') id: number) {
-        return this.partnersService.findOne(id);
+    @ApiOperation({ summary: 'Get delivery partner details by ID' })
+    findOne(@Param('id') id: string) {
+        return this.dpService.findOne(+id);
+    }
+
+    @Put(':id')
+    @ApiOperation({ summary: 'Update delivery partner details' })
+    update(@Param('id') id: string, @Body() dto: UpdateDeliveryPartnerDto) {
+        return this.dpService.update(+id, dto);
+    }
+
+    @Delete(':id')
+    @ApiOperation({ summary: 'Remove delivery partner' })
+    remove(@Param('id') id: string) {
+        return this.dpService.remove(+id);
     }
 }

@@ -1,18 +1,49 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { CustomersService } from './customers.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Customer } from './entities/customer.entity';
+import { CreateCustomerDto } from './dto/create-customer.dto';
+import { UpdateCustomerDto } from './dto/update-customer.dto';
+import { Area } from '../areas/entities/areas.entity';
 
-describe('CustomersService', () => {
-  let service: CustomersService;
+@Injectable()
+export class CustomersService {
+  constructor(
+    @InjectRepository(Customer)
+    private readonly customerRepo: Repository<Customer>,
+    @InjectRepository(Area)
+    private readonly areaRepo: Repository<Area>,
+  ) { }
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [CustomersService],
-    }).compile();
+  async create(dto: CreateCustomerDto) {
+    const area = await this.areaRepo.findOne({ where: { id: dto.areaId } });
+    if (!area) throw new NotFoundException(`Area with id ${dto.areaId} not found`);
 
-    service = module.get<CustomersService>(CustomersService);
-  });
+    const customer = this.customerRepo.create({ ...dto, area });
+    return this.customerRepo.save(customer);
+  }
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
-});
+  findOne(id: number) {
+    return this.customerRepo.findOne({ where: { id }, relations: ['area', 'orders'] });
+  }
+
+  async update(id: number, dto: UpdateCustomerDto) {
+    const customer = await this.findOne(id);
+    if (!customer) throw new NotFoundException(`Customer ${id} not found`);
+
+    if (dto.areaId) {
+      const area = await this.areaRepo.findOne({ where: { id: dto.areaId } });
+      if (!area) throw new NotFoundException(`Area with id ${dto.areaId} not found`);
+      customer.area = area;
+    }
+
+    Object.assign(customer, dto);
+    return this.customerRepo.save(customer);
+  }
+
+  async remove(id: number) {
+    const customer = await this.findOne(id);
+    if (!customer) throw new NotFoundException(`Customer ${id} not found`);
+    return this.customerRepo.remove(customer);
+  }
+}

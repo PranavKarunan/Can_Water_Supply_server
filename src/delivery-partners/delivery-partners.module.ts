@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DeliveryPartner } from './delivery-partners.entity';
+import { DeliveryPartner } from './enitities/delivery-partners.entity';
 import { DeliveryPartnersService } from './delivery-partners.service';
 import { DeliveryPartnersController } from './delivery-partners.controller';
-import { Area } from '../areas/areas.entity';
+import { Area } from '../areas/entities/areas.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([DeliveryPartner, Area])],

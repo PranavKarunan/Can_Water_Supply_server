@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Payment } from './payments.entity';
+import { Payment } from './entities/payments.entity';
 import { PaymentsService } from './payments.service';
 import { PaymentsController } from './payments.controller';
 

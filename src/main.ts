@@ -6,13 +6,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const config = new DocumentBuilder()
-    .setTitle('Can Water API')
-    .setDescription('API for can water delivery system')
+    .setTitle('Can Water Delivery API')
+    .setDescription('API docs for Customers, Orders, Payments, Areas, and Delivery Partners')
     .setVersion('1.0')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, document);
+  SwaggerModule.setup('api', app, document); // 👉 http://localhost:3000/api
 
   await app.listen(3000);
 }

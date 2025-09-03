@@ -1,5 +1,5 @@
-import { Customer } from "../customers/customer.entity";
-import { DeliveryPartner } from "../delivery-partners/delivery-partners.entity";
+import { Customer } from "../../customers/entities/customer.entity";
+import { DeliveryPartner } from "../../delivery-partners/enitities/delivery-partners.entity";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

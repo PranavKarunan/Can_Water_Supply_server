@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { OrdersService } from './orders.service';
-import { Order } from './order.entity';
+import { Order } from './entities/order.entity';
 
 @Controller('orders')
 export class OrdersController {

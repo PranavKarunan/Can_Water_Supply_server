@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Payment } from './payments.entity';
+import { Payment } from './entities/payments.entity';
 
 @Injectable()
 export class PaymentsService {

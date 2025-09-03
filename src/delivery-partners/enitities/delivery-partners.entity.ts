@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm';
-import { Area } from '../areas/areas.entity';
-import { Order } from '../orders/order.entity';
+import { Area } from '../../areas/entities/areas.entity';
+import { Order } from '../../orders/entities/order.entity';
 
 @Entity()
 export class DeliveryPartner {
